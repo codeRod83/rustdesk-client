@@ -483,6 +483,14 @@ jobs:
             Write-Host "Error: printer-adapter folder not found in repository."
           }
 
+      - name: Setup vcpkg
+        uses: lukka/run-vcpkg@v11
+        with:
+          vcpkgDirectory: 'D:\vcpkg'
+          vcpkgGitCommitId: ${{ env.VCPKG_COMMIT_ID }}
+          runVcpkgInstall: true
+          vcpkgJsonGlob: '**/vcpkg.json'
+          
       - name: Build rustdesk
         run: |
           # Windows: build RustDesk
