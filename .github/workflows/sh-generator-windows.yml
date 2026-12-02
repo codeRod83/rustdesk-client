@@ -404,21 +404,21 @@ jobs:
           max_attempts: 3
           shell: pwsh
           command: |
-            Invoke-WebRequest -Uri ${{ env.iconlink_url }}/get_png?filename=${{ env.iconlink_file }}"&"uuid=${{ env.iconlink_uuid }} -OutFile ./res/iconx.png 
-            mv ./res/icon.ico ./res/icon.ico.bak
-            mv ./res/icon.png ./res/icon.png.bak
-            mv ./res/tray-icon.ico ./res/tray-icon.ico.bak
-            mv ./res/iconx.png ./res/icon.png
-            mv ./res/32x32.png ./res/32x32.png.bak
-            mv ./res/64x64.png ./res/64x64.png.bak
-            mv ./res/128x128.png ./res/128x128.png.bak
-            mv ./res/128x128@2x.png ./res/128x128@2x.png.bak
-            magick ./res/icon.png -define icon:auto-resize=256,64,48,32,16 ./res/icon.ico
-            cp ./res/icon.ico ./res/tray-icon.ico
-            magick ./res/icon.png -resize 32x32 ./res/32x32.png
-            magick ./res/icon.png -resize 64x64 ./res/64x64.png
-            magick ./res/icon.png -resize 128x128 ./res/128x128.png
-            magick ./res/128x128.png -resize 200% ./res/128x128@2x.png
+            #Invoke-WebRequest -Uri ${{ env.iconlink_url }}/get_png?filename=${{ env.iconlink_file }}"&"uuid=${{ env.iconlink_uuid }} -OutFile ./res/iconx.png 
+            #mv ./res/icon.ico ./res/icon.ico.bak
+            #mv ./res/icon.png ./res/icon.png.bak
+            #mv ./res/tray-icon.ico ./res/tray-icon.ico.bak
+            #mv ./res/iconx.png ./res/icon.png
+            #mv ./res/32x32.png ./res/32x32.png.bak
+            #mv ./res/64x64.png ./res/64x64.png.bak
+            #mv ./res/128x128.png ./res/128x128.png.bak
+            #mv ./res/128x128@2x.png ./res/128x128@2x.png.bak
+            #magick ./res/icon.png -define icon:auto-resize=256,64,48,32,16 ./res/icon.ico
+            #cp ./res/icon.ico ./res/tray-icon.ico
+            #magick ./res/icon.png -resize 32x32 ./res/32x32.png
+            #magick ./res/icon.png -resize 64x64 ./res/64x64.png
+            #magick ./res/icon.png -resize 128x128 ./res/128x128.png
+            #magick ./res/128x128.png -resize 200% ./res/128x128@2x.png
 
 
       - name: fix connection delay
