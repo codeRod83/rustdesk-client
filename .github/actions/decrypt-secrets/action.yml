@@ -30,7 +30,7 @@ runs:
         with zipfile.ZipFile('custom.zip', 'r') as zf:
             zf.extractall('.')
 
-        with open('secrets.json', 'r', encoding='utf-8') as f:
+        with open('secrets.json', 'r', encoding='utf-8-sig') as f:
             secrets = json.load(f)
 
         with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as env_file:
