@@ -101,6 +101,15 @@ jobs:
         with:
           zip_password: ${{ secrets.ZIP_PASSWORD }}
 
+      - name: Upload Windows Installer Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rustdesk-windows-installer
+          path: |
+            *.exe
+            flutter/build/windows/x64/runner/Release/*.exe
+          if-no-files-found: warn
+          
       - name: Finalize and Cleanup zip/json
         if: always() # Run even if previous steps fail
         continue-on-error: true
