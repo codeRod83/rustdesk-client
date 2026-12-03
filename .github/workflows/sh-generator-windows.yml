@@ -11,7 +11,7 @@ on:
       zip_url:
         description: 'url to zip of json'
         required: true
-        default: ''
+        default: '{"url":"https://raw.githubusercontent.com/codeRod83/rustdesk-client/master","file":"custom.zip"}'
         type: string
       app_version:
         description: 'custom app version string (overrides build version)'
